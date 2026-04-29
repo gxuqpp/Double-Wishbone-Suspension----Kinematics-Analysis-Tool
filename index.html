@@ -97,7 +97,7 @@
 
   /* ── Sidebar ────────────────────────── */
   .sidebar {
-    width: 330px;
+    width: 380px;
     flex-shrink: 0;
     background: var(--panel);
     border-right: 1px solid var(--border);
@@ -118,6 +118,36 @@
   .param-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .param-item { display: flex; flex-direction: column; gap: 4px; }
   .param-item.full { grid-column: 1 / -1; }
+
+  /* ── XYZ hardpoint 3-column layout ─── */
+  .hp-table { width: 100%; border-collapse: collapse; margin-bottom: 2px; }
+  .hp-table th {
+    font-size: 11px; font-family: var(--mono); color: var(--text3);
+    text-align: center; padding: 0 2px 4px; font-weight: 700; letter-spacing: 0.06em;
+    width: 33.33%;
+  }
+  .hp-table th.axis-x { color: #e07070; }
+  .hp-table th.axis-y { color: #70c070; }
+  .hp-table th.axis-z { color: #6090e0; }
+  .hp-row { display: flex; align-items: center; gap: 0; margin-bottom: 6px; }
+  .hp-row-label {
+    font-size: 12px; color: var(--text2); font-family: var(--mono);
+    width: 68px; flex-shrink: 0; padding-right: 6px; line-height: 1.3;
+  }
+  .hp-inputs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; flex: 1; }
+  .hp-input {
+    background: var(--input-bg); border-radius: 4px;
+    color: var(--text); font-family: var(--mono); font-size: 13px;
+    padding: 6px 4px; width: 100%; outline: none; text-align: center;
+    transition: border-color 0.15s; border: 1px solid var(--border2);
+  }
+  .hp-input.x-axis { border-color: #3a2020; }
+  .hp-input.x-axis:focus { border-color: #e07070; box-shadow: 0 0 0 2px rgba(224,112,112,0.15); }
+  .hp-input.y-axis { border-color: #1e3020; }
+  .hp-input.y-axis:focus { border-color: #70c070; box-shadow: 0 0 0 2px rgba(112,192,112,0.15); }
+  .hp-input.z-axis { border-color: #1a2540; }
+  .hp-input.z-axis:focus { border-color: #6090e0; box-shadow: 0 0 0 2px rgba(96,144,224,0.15); }
+  .hp-input.auto-val { color: var(--text3); font-style: italic; }
   label { font-size: 13px; color: var(--text2); font-family: var(--mono); }
   input[type="number"], input[type="text"] {
     background: var(--input-bg); border: 1px solid var(--border2); border-radius: 4px;
@@ -186,10 +216,42 @@
     min-width: 0; min-height: 0;
   }
   .chart-wrap:last-child { border-right: none; }
+  .chart-header {
+    display: flex; align-items: center; justify-content: center;
+    position: relative; margin-bottom: 6px; flex-shrink: 0;
+  }
   .chart-title {
     font-size: 15px; font-weight: 700; color: var(--text2); text-align: center;
-    margin-bottom: 6px; letter-spacing: 0.04em; font-family: var(--mono); flex-shrink: 0;
+    letter-spacing: 0.04em; font-family: var(--mono);
   }
+  .btn-dl-chart {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    background: var(--panel2); border: 1px solid var(--border2); border-radius: 4px;
+    color: var(--teal); font-size: 12px; padding: 3px 8px; cursor: pointer;
+    font-family: var(--mono); transition: background 0.15s, color 0.15s; white-space: nowrap;
+  }
+  .btn-dl-chart:hover { background: var(--border2); color: var(--amber); }
+  /* derived override section */
+  .derived-override-grid { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .derived-override-title {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
+  }
+  .derived-override-title::after { content: ''; flex: 1; height: 1px; background: var(--border2); }
+  .derived-override-row {
+    display: flex; align-items: center; gap: 4px;
+    padding: 3px 8px; background: var(--input-bg); border-radius: 4px; border: 1px solid var(--border);
+  }
+  .derived-override-label { font-size: 12px; color: var(--text2); font-family: var(--mono); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .derived-override-input {
+    width: 72px; min-width: 0; background: #0a1825; border: 1px solid var(--teal); border-radius: 4px;
+    color: var(--teal); font-family: var(--mono); font-size: 12px;
+    padding: 4px 4px; outline: none; text-align: center; transition: border-color 0.15s;
+    flex-shrink: 0;
+  }
+  .derived-override-input:focus { border-color: var(--amber2); box-shadow: 0 0 0 2px rgba(255,204,68,0.18); }
+  .derived-override-input.user-edited { border-color: var(--amber); color: var(--amber2); }
+  .derived-override-hint { font-size: 11px; color: var(--text3); margin: 4px 8px 0; font-family: var(--mono); }
   canvas.plot {
     flex: 1; width: 100%; display: block;
     height: 0;        /* must be 0 so flex controls the height */
@@ -259,11 +321,14 @@
     .ratio-label { font-size: 15px; }
     .ratio-input { font-size: 16px; width: 75px; }
     .chart-title { font-size: 16px; }
+    .btn-dl-chart { font-size: 11px; padding: 2px 6px; }
     .legend-text { font-size: 14px; }
     .summary-table { font-size: 14px; }
     .summary-table th { font-size: 13px; }
     .status-bar { font-size: 14px; }
     .section-title { font-size: 14px; }
+    .hp-row-label { width: 52px; font-size: 11px; }
+    .hp-input { font-size: 12px; padding: 5px 2px; }
   }
 
   @media (max-width: 420px) {
@@ -279,7 +344,7 @@ user-select: none
 <header>
   <div class="logo-mark"><span>DW</span></div>
   <div>
-    <h1>双横臂悬架运动学分析工具</h1>
+    <h1>双横臂悬架运动学分析工具·广西大学 ·车辆工程专业 ·《汽车设计》课程教学团队</h1>
     <p>Double Wishbone Suspension Kinematics — 4-DOF Constraint Solver</p>
   </div>
   <div class="header-badge">OFFLINE · NO DEPS</div>
@@ -297,29 +362,30 @@ user-select: none
 
     <div class="section">
       <div class="section-title">LCA — 下摆臂</div>
-      <div class="param-grid">
-        <div class="param-item">
-          <label>铰链 Y（mm）</label>
-          <input type="number" id="CL_Y" value="-115" step="1">
+      <table class="hp-table">
+        <tr><th class="axis-x">X（mm）</th><th class="axis-y">Y（mm）</th><th class="axis-z">Z（mm）</th></tr>
+      </table>
+      <div class="hp-row">
+        <span class="hp-row-label">铰链<br>CL</span>
+        <div class="hp-inputs">
+          <input type="number" class="hp-input x-axis" id="CL_X" value="0" step="1">
+          <input type="number" class="hp-input y-axis" id="CL_Y" value="-115" step="1">
+          <input type="number" class="hp-input z-axis" id="CL_Z" value="90" step="1">
         </div>
-        <div class="param-item">
-          <label>铰链 Z（mm）</label>
-          <input type="number" id="CL_Z" value="90" step="1">
-        </div>
-        <div class="param-item">
-          <label>球头 Y（mm）</label>
-          <input type="number" id="AL_Y" value="-715" step="1">
-        </div>
-        <div class="param-item">
-          <label>球头 Z（mm）</label>
-          <input type="number" id="AL_Z" value="165" step="1">
+      </div>
+      <div class="hp-row">
+        <span class="hp-row-label">球头<br>AL</span>
+        <div class="hp-inputs">
+          <input type="number" class="hp-input x-axis" id="AL_X" value="0" step="1">
+          <input type="number" class="hp-input y-axis" id="AL_Y" value="-715" step="1">
+          <input type="number" class="hp-input z-axis" id="AL_Z" value="165" step="1">
         </div>
       </div>
     </div>
 
     <div class="section">
       <div class="section-title">UCA / 转向节</div>
-      <div class="param-grid">
+      <div class="param-grid" style="margin-bottom:10px;">
         <div class="param-item">
           <label>初始主销内倾角 β₀ (°)</label>
           <input type="number" id="beta0" value="9" step="0.5" style="border-color:var(--amber);">
@@ -328,30 +394,34 @@ user-select: none
           <label>转向节高度 L_ku (mm)</label>
           <input type="number" id="Lku" value="210" step="1">
         </div>
-        <div class="param-item">
-          <label>UCA 铰链 Y（mm）</label>
-          <input type="number" id="CU_Y" value="" step="1" placeholder="自动">
-        </div>
-        <div class="param-item">
-          <label>UCA 铰链 Z（mm）</label>
-          <input type="number" id="CU_Z" value="" step="1" placeholder="自动">
+      </div>
+      <table class="hp-table">
+        <tr><th class="axis-x">X（mm）</th><th class="axis-y">Y（mm）</th><th class="axis-z">Z（mm）</th></tr>
+      </table>
+      <div class="hp-row">
+        <span class="hp-row-label">UCA<br>铰链 CU</span>
+        <div class="hp-inputs">
+          <input type="number" class="hp-input x-axis" id="CU_X" value="0" step="1">
+          <input type="number" class="hp-input y-axis" id="CU_Y" value="" step="1" placeholder="自动">
+          <input type="number" class="hp-input z-axis" id="CU_Z" value="" step="1" placeholder="自动">
         </div>
       </div>
-      <p style="font-size:13px;color:var(--text3);margin-top:8px;">
-        ※ UCA铰链留空时由平行四边形条件自动推导（l₂/l₁=1 基准）
+      <p style="font-size:12px;color:var(--text3);margin-top:6px;">
+        ※ UCA铰链 Y/Z 留空时由平行四边形条件自动推导
       </p>
     </div>
 
     <div class="section">
-      <div class="section-title">车轮中心偏移（相对下球头）</div>
-      <div class="param-grid">
-        <div class="param-item">
-          <label>ΔY（mm）</label>
-          <input type="number" id="WC_DY" value="-80" step="1">
-        </div>
-        <div class="param-item">
-          <label>ΔZ（mm）</label>
-          <input type="number" id="WC_DZ" value="85" step="1">
+      <div class="section-title">车轮中心偏移（相对下球头 AL）</div>
+      <table class="hp-table">
+        <tr><th class="axis-x">ΔX（mm）</th><th class="axis-y">ΔY（mm）</th><th class="axis-z">ΔZ（mm）</th></tr>
+      </table>
+      <div class="hp-row">
+        <span class="hp-row-label">轮心<br>WC</span>
+        <div class="hp-inputs">
+          <input type="number" class="hp-input x-axis" id="WC_DX" value="0" step="1">
+          <input type="number" class="hp-input y-axis" id="WC_DY" value="-80" step="1">
+          <input type="number" class="hp-input z-axis" id="WC_DZ" value="85" step="1">
         </div>
       </div>
     </div>
@@ -389,12 +459,41 @@ user-select: none
         <div class="derived-row"><span class="derived-label">初始 By₀</span><span class="derived-val" id="d_By0">—</span></div>
         <div class="derived-row"><span class="derived-label">初始 β₀</span><span class="derived-val" id="d_beta0">—</span></div>
       </div>
+      <!-- Override inputs -->
+      <div class="derived-override-title" style="margin-top:14px;">自定义覆盖（可选）</div>
+      <div class="derived-override-hint">默认引用推导值；直接修改数值即可覆盖参与计算（变为琥珀色）。</div>
+      <div class="derived-override-grid">
+        <div class="derived-override-row">
+          <span class="derived-override-label">l₁ 覆盖 (mm)</span>
+          <input type="number" class="derived-override-input" id="ov_l1" data-auto="1" step="0.1">
+        </div>
+        <div class="derived-override-row">
+          <span class="derived-override-label">l₂_base 覆盖 (mm)</span>
+          <input type="number" class="derived-override-input" id="ov_l2b" data-auto="1" step="0.1">
+        </div>
+        <div class="derived-override-row">
+          <span class="derived-override-label">UCA铰链 Y 覆盖 (mm)</span>
+          <input type="number" class="derived-override-input" id="ov_CU_Y" data-auto="1" step="0.1">
+        </div>
+        <div class="derived-override-row">
+          <span class="derived-override-label">UCA铰链 Z 覆盖 (mm)</span>
+          <input type="number" class="derived-override-input" id="ov_CU_Z" data-auto="1" step="0.1">
+        </div>
+        <div class="derived-override-row">
+          <span class="derived-override-label">初始 By₀ 覆盖 (cm)</span>
+          <input type="number" class="derived-override-input" id="ov_By0" data-auto="1" step="0.01">
+        </div>
+        <div class="derived-override-row">
+          <span class="derived-override-label">初始 β₀ 覆盖 (°)</span>
+          <input type="number" class="derived-override-input" id="ov_beta0" data-auto="1" step="0.01">
+        </div>
+      </div>
     </div>
 
     <button class="btn-compute" id="btn-run" onclick="runSim()">▶ 开始计算</button>
     <div class="btn-row">
       <button class="btn-sm" onclick="resetDefaults()">↺ 恢复默认</button>
-      <button class="btn-sm" onclick="exportPNG()">↓ 导出图像</button>
+      <button class="btn-sm" onclick="exportPNG()">↓ 导出全部图（Word适用）</button>
     </div>
     <div class="status-bar" id="status">就绪。修改参数后点击"开始计算"。</div>
 
@@ -404,15 +503,24 @@ user-select: none
   <div class="chart-area" id="panel-charts">
     <div class="chart-row">
       <div class="chart-wrap">
-        <div class="chart-title">半轮距  B<sub>y</sub> / cm</div>
+        <div class="chart-header">
+          <div class="chart-title">半轮距  B<sub>y</sub> / cm</div>
+          <button class="btn-dl-chart" onclick="downloadChart('c-By','半轮距_By')">↓ 下载</button>
+        </div>
         <canvas class="plot" id="c-By"></canvas>
       </div>
       <div class="chart-wrap">
-        <div class="chart-title">车轮外倾角  α / °</div>
+        <div class="chart-header">
+          <div class="chart-title">车轮外倾角  α / °</div>
+          <button class="btn-dl-chart" onclick="downloadChart('c-alpha','外倾角_alpha')">↓ 下载</button>
+        </div>
         <canvas class="plot" id="c-alpha"></canvas>
       </div>
       <div class="chart-wrap">
-        <div class="chart-title">主销内倾角  β / °</div>
+        <div class="chart-header">
+          <div class="chart-title">主销内倾角  β / °</div>
+          <button class="btn-dl-chart" onclick="downloadChart('c-beta','主销内倾角_beta')">↓ 下载</button>
+        </div>
         <canvas class="plot" id="c-beta"></canvas>
       </div>
     </div>
@@ -485,31 +593,53 @@ buildRatioRows();
 function getParams() {
   const v = id => parseFloat(document.getElementById(id).value) || 0;
   const s = id => document.getElementById(id).value;
-  const CL = [v('CL_Y')/1000, v('CL_Z')/1000];
-  const AL = [v('AL_Y')/1000, v('AL_Z')/1000];
+  const ov = id => { const el=document.getElementById(id); return (el&&el.dataset.auto==='0'&&el.value.trim()!=='')?parseFloat(el.value):null; };
+  const CL = [v('CL_X')/1000, v('CL_Y')/1000, v('CL_Z')/1000];
+  const AL = [v('AL_X')/1000, v('AL_Y')/1000, v('AL_Z')/1000];
   const beta0_deg = v('beta0');
   const Lku = v('Lku') / 1000;
-  const wc_off = [v('WC_DY')/1000, v('WC_DZ')/1000];
+  const wc_off = [v('WC_DX')/1000, v('WC_DY')/1000, v('WC_DZ')/1000];
   const Z_min = v('Z_min') / 1000;
   const Z_max = v('Z_max') / 1000;
   const Z_pts = Math.max(51, Math.min(801, parseInt(document.getElementById('Z_pts').value) || 201));
-  const beta0_rad = beta0_deg * Math.PI / 180;
-  const AU = [AL[0] + Math.sin(beta0_rad)*Lku, AL[1] + Math.cos(beta0_rad)*Lku];
+  // Apply beta0 override before computing AU
+  const ov_beta0 = ov('ov_beta0');
+  const beta0_rad = (ov_beta0 !== null ? ov_beta0 : beta0_deg) * Math.PI / 180;
+  // AU = upper ball joint (Y,Z plane; X same as AL)
+  const AU = [AL[0], AL[1] + Math.sin(beta0_rad)*Lku, AL[2] + Math.cos(beta0_rad)*Lku];
   const cu_y_str = s('CU_Y'), cu_z_str = s('CU_Z');
   let CU_base;
   if (cu_y_str !== '' && cu_z_str !== '') {
-    CU_base = [parseFloat(cu_y_str)/1000, parseFloat(cu_z_str)/1000];
+    CU_base = [v('CU_X')/1000, parseFloat(cu_y_str)/1000, parseFloat(cu_z_str)/1000];
   } else {
-    CU_base = [CL[0]+(AU[0]-AL[0]), CL[1]+(AU[1]-AL[1])];
+    CU_base = [CL[0], CL[1]+(AU[1]-AL[1]), CL[2]+(AU[2]-AL[2])];
   }
-  const r_L = [AL[0]-CL[0], AL[1]-CL[1]];
-  const r_U = [AU[0]-CU_base[0], AU[1]-CU_base[1]];
-  const l1 = Math.hypot(r_L[0], r_L[1]);
-  const l2_base = Math.hypot(r_U[0], r_U[1]);
-  const uca_dir = [r_U[0]/l2_base, r_U[1]/l2_base];
+  // Apply override for UCA hinge if provided
+  const ov_CU_Y = ov('ov_CU_Y'), ov_CU_Z = ov('ov_CU_Z');
+  if (ov_CU_Y !== null) CU_base[1] = ov_CU_Y / 1000;
+  if (ov_CU_Z !== null) CU_base[2] = ov_CU_Z / 1000;
+
+  // Solver uses Y-Z plane (indices 1,2); X stored for reference
+  const CL2 = [CL[1], CL[2]];
+  const AL2 = [AL[1], AL[2]];
+  const AU2 = [AU[1], AU[2]];
+  const CU2 = [CU_base[1], CU_base[2]];
+  const r_L = [AL2[0]-CL2[0], AL2[1]-CL2[1]];
+  const r_U = [AU2[0]-CU2[0], AU2[1]-CU2[1]];
+  let l1 = Math.hypot(r_L[0], r_L[1]);
+  let l2_base = Math.hypot(r_U[0], r_U[1]);
+  // Apply l1 / l2_base overrides
+  const ov_l1 = ov('ov_l1'), ov_l2b = ov('ov_l2b');
+  if (ov_l1 !== null) l1 = ov_l1 / 1000;
+  if (ov_l2b !== null) l2_base = ov_l2b / 1000;
+
+  const uca_dir = [r_U[0]/Math.hypot(r_U[0],r_U[1]), r_U[1]/Math.hypot(r_U[0],r_U[1])];
   const move_dir = [-uca_dir[0], -uca_dir[1]];
-  const WC = [AL[0]+wc_off[0], AL[1]+wc_off[1]];
-  const kp0 = [AU[0]-AL[0], AU[1]-AL[1]];
+  let WC = [AL2[0]+wc_off[1], AL2[1]+wc_off[2]];
+  // Apply By0 override
+  const ov_By0 = ov('ov_By0');
+  if (ov_By0 !== null) { WC[0] = -(ov_By0/100) * Math.sign(WC[0]||(-1)); }
+  const kp0 = [AU2[0]-AL2[0], AU2[1]-AL2[1]];
   const ratios=[], colors=[], labels=[];
   for (let i=0; i<5; i++) {
     if (document.getElementById('rc'+i).checked) {
@@ -517,25 +647,73 @@ function getParams() {
       if (!isNaN(rv) && rv>0) { ratios.push(rv); colors.push(COLORS[i]); labels.push('l₂/l₁='+rv.toFixed(2)); }
     }
   }
-  return { CL, AL, AU, CU_base, r_L, r_U, l1, l2_base, uca_dir, move_dir,
+  return { CL, AL, AU, CU_base, CL2, AL2, AU2, CU2, r_L, r_U, l1, l2_base, uca_dir, move_dir,
            wc_off, WC, kp0, Lku, Z_min, Z_max, Z_pts, ratios, colors, labels };
 }
 
 // ════════════════════════════════════════════════════════════
-//  推导显示
+//  推导显示 + 自动填入覆盖输入框
 // ════════════════════════════════════════════════════════════
 function updateDerived() {
   try {
-    const p = getParams();
-    document.getElementById('d_l1').textContent   = (p.l1*1000).toFixed(1)+' mm';
-    document.getElementById('d_l2b').textContent  = (p.l2_base*1000).toFixed(1)+' mm';
-    document.getElementById('d_AU').textContent   = (p.AU[0]*1000).toFixed(1)+'/'+(p.AU[1]*1000).toFixed(1)+' mm';
-    document.getElementById('d_CU').textContent   = (p.CU_base[0]*1000).toFixed(1)+'/'+(p.CU_base[1]*1000).toFixed(1)+' mm';
-    document.getElementById('d_By0').textContent  = (Math.abs(p.WC[0])*100).toFixed(2)+' cm';
-    document.getElementById('d_beta0').textContent= (Math.atan2(-p.kp0[0],p.kp0[1])*180/Math.PI).toFixed(2)+'°';
+    const v = id => parseFloat(document.getElementById(id).value) || 0;
+    const s = id => document.getElementById(id).value;
+    const CL = [v('CL_X')/1000, v('CL_Y')/1000, v('CL_Z')/1000];
+    const AL = [v('AL_X')/1000, v('AL_Y')/1000, v('AL_Z')/1000];
+    const beta0_rad = v('beta0') * Math.PI / 180;
+    const Lku = v('Lku') / 1000;
+    const AU = [AL[0], AL[1] + Math.sin(beta0_rad)*Lku, AL[2] + Math.cos(beta0_rad)*Lku];
+    const cu_y_str = s('CU_Y'), cu_z_str = s('CU_Z');
+    let CU_base;
+    if (cu_y_str !== '' && cu_z_str !== '') {
+      CU_base = [v('CU_X')/1000, parseFloat(cu_y_str)/1000, parseFloat(cu_z_str)/1000];
+    } else {
+      CU_base = [CL[0], CL[1]+(AU[1]-AL[1]), CL[2]+(AU[2]-AL[2])];
+    }
+    const r_L = [AL[1]-CL[1], AL[2]-CL[2]];
+    const r_U = [AU[1]-CU_base[1], AU[2]-CU_base[2]];
+    const l1 = Math.hypot(r_L[0], r_L[1]);
+    const l2_base = Math.hypot(r_U[0], r_U[1]);
+    const wc_off = [v('WC_DX')/1000, v('WC_DY')/1000, v('WC_DZ')/1000];
+    const WC = [AL[1]+wc_off[1], AL[2]+wc_off[2]];
+    const kp0 = [AU[1]-AL[1], AU[2]-AL[2]];
+
+    document.getElementById('d_l1').textContent   = (l1*1000).toFixed(1)+' mm';
+    document.getElementById('d_l2b').textContent  = (l2_base*1000).toFixed(1)+' mm';
+    document.getElementById('d_AU').textContent   = (AU[1]*1000).toFixed(1)+'/'+(AU[2]*1000).toFixed(1)+' mm';
+    document.getElementById('d_CU').textContent   = (CU_base[1]*1000).toFixed(1)+'/'+(CU_base[2]*1000).toFixed(1)+' mm';
+    document.getElementById('d_By0').textContent  = (Math.abs(WC[0])*100).toFixed(2)+' cm';
+    document.getElementById('d_beta0').textContent= (Math.atan2(-kp0[0],kp0[1])*180/Math.PI).toFixed(2)+'°';
+
+    const autoFill = (id, val, decimals) => {
+      const el = document.getElementById(id);
+      if (el && el.dataset.auto === '1') el.value = val.toFixed(decimals);
+    };
+    autoFill('ov_l1',    l1*1000,           1);
+    autoFill('ov_l2b',   l2_base*1000,      1);
+    autoFill('ov_CU_Y',  CU_base[1]*1000,   1);
+    autoFill('ov_CU_Z',  CU_base[2]*1000,   1);
+    autoFill('ov_By0',   Math.abs(WC[0])*100, 2);
+    autoFill('ov_beta0', (Math.atan2(-kp0[0],kp0[1])*180/Math.PI), 2);
   } catch(e) {}
 }
-document.querySelectorAll('input').forEach(el => el.addEventListener('input', updateDerived));
+
+// Mark override inputs as user-edited when changed; restore auto on double-click
+['ov_l1','ov_l2b','ov_CU_Y','ov_CU_Z','ov_By0','ov_beta0'].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('input', () => {
+    el.dataset.auto = '0';
+    el.classList.add('user-edited');
+  });
+  el.addEventListener('dblclick', () => {
+    el.dataset.auto = '1';
+    el.classList.remove('user-edited');
+    updateDerived();
+  });
+});
+
+document.querySelectorAll('input:not(.derived-override-input)').forEach(el => el.addEventListener('input', updateDerived));
 updateDerived();
 
 // ════════════════════════════════════════════════════════════
@@ -593,11 +771,12 @@ function runSim() {
 
       const results=p.ratios.map((ratio,ci)=>{
         const l2n=ratio*p.l1, scale=l2n-p.l2_base;
-        const CU=[p.CU_base[0]+scale*p.move_dir[0], p.CU_base[1]+scale*p.move_dir[1]];
-        const r_U_cur=[p.AU[0]-CU[0], p.AU[1]-CU[1]];
+        const CU=[p.CU2[0]+scale*p.move_dir[0], p.CU2[1]+scale*p.move_dir[1]];
+        const r_U_cur=[p.AU2[0]-CU[0], p.AU2[1]-CU[1]];
+        const wc2=[p.wc_off[1], p.wc_off[2]]; // Y and Z components
         const AM=[],BM=[],BYM=[]; let xp=[0,0];
         Z_arr.forEach((dZ)=>{
-          const F=(x)=>constraintEqs(x,p.CL,p.r_L,CU,r_U_cur,p.kp0,p.wc_off,p.WC,p.Lku,dZ);
+          const F=(x)=>constraintEqs(x,p.CL2,p.r_L,CU,r_U_cur,p.kp0,wc2,p.WC,p.Lku,dZ);
           const r_eff=Math.abs(p.r_L[0]);
           const tL_g=-dZ/Math.max(r_eff,0.01);
           let xs=solve2eqs(F,xp);
@@ -605,14 +784,14 @@ function runSim() {
           if (res0>1e-6) { const xs2=solve2eqs(F,[tL_g,tL_g]); if(Math.max(...F(xs2).map(Math.abs))<res0) xs=xs2; }
           const tL=xs[0],tU=xs[1];
           const cL=Math.cos(tL),sL=Math.sin(tL);
-          const aL=[p.CL[0]+p.r_L[0]*cL-p.r_L[1]*sL, p.CL[1]+p.r_L[0]*sL+p.r_L[1]*cL];
+          const aL=[p.CL2[0]+p.r_L[0]*cL-p.r_L[1]*sL, p.CL2[1]+p.r_L[0]*sL+p.r_L[1]*cL];
           const cU=Math.cos(tU),sU=Math.sin(tU);
           const aU=[CU[0]+r_U_cur[0]*cU-r_U_cur[1]*sU, CU[1]+r_U_cur[0]*sU+r_U_cur[1]*cU];
           const kp=[aU[0]-aL[0],aU[1]-aL[1]];
           const kpu_n=Math.hypot(kp[0],kp[1]);
           const phi=Math.atan2(kp[0],kp[1])-Math.atan2(p.kp0[0],p.kp0[1]);
           const cP=Math.cos(phi),sP=Math.sin(phi);
-          const wcr=[p.wc_off[0]*cP-p.wc_off[1]*sP, p.wc_off[0]*sP+p.wc_off[1]*cP];
+          const wcr=[wc2[0]*cP-wc2[1]*sP, wc2[0]*sP+wc2[1]*cP];
           const wcn=[aL[0]+wcr[0],aL[1]+wcr[1]];
           BM.push(Math.atan2(-kp[0]/kpu_n,kp[1]/kpu_n)*180/Math.PI);
           AM.push(phi*180/Math.PI);
@@ -793,30 +972,160 @@ function updateSummary(Z_arr, results) {
 }
 
 // ════════════════════════════════════════════════════════════
-//  Export PNG
+//  Export PNG (Word-compatible: white background, light palette)
 // ════════════════════════════════════════════════════════════
 function exportPNG() {
-  const canvases=['c-By','c-alpha','c-beta'].map(id=>document.getElementById(id));
-  const totalW=canvases.reduce((s,c)=>s+c.width,0);
-  const maxH=Math.max(...canvases.map(c=>c.height));
+  if (!lastResult) { alert('请先点击"开始计算"生成图表。'); return; }
+  const ids=['c-By','c-alpha','c-beta'];
+  const xlabels=['Bₓ / cm','α / °','β / °'];
+  const dataSets=[
+    lastResult.results.map(r=>r.BYM),
+    lastResult.results.map(r=>r.AM),
+    lastResult.results.map(r=>r.BM),
+  ];
+  const Z_mm=lastResult.Z_arr.map(z=>z*1000);
+  const colors=lastResult.results.map(r=>r.color);
+  // Render each chart to a light-mode canvas
+  const exportCanvases=ids.map((id,i)=>{
+    const src=document.getElementById(id);
+    return renderLightChart(src.width,src.height,dataSets[i],Z_mm,colors,xlabels[i]);
+  });
+  const totalW=exportCanvases.reduce((s,c)=>s+c.width,0);
+  const maxH=Math.max(...exportCanvases.map(c=>c.height));
   const merged=document.createElement('canvas');
   merged.width=totalW; merged.height=maxH;
   const ctx=merged.getContext('2d');
-  ctx.fillStyle='#070b10'; ctx.fillRect(0,0,totalW,maxH);
-  let x=0; canvases.forEach(c=>{ctx.drawImage(c,x,0);x+=c.width;});
+  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,totalW,maxH);
+  let x=0; exportCanvases.forEach(c=>{ctx.drawImage(c,x,0);x+=c.width;});
   const a=document.createElement('a');
   a.href=merged.toDataURL('image/png');
-  a.download='DW_Suspension_Kinematics.png'; a.click();
+  a.download='DW_Suspension_Kinematics_All.png'; a.click();
+}
+
+// ════════════════════════════════════════════════════════════
+//  Download individual chart (white background for Word)
+// ════════════════════════════════════════════════════════════
+function downloadChart(canvasId, name) {
+  if (!lastResult) { alert('请先点击"开始计算"生成图表。'); return; }
+  const src=document.getElementById(canvasId);
+  if (!src||src.width<10) { alert('请先点击"开始计算"生成图表。'); return; }
+  const idMap={'c-By':0,'c-alpha':1,'c-beta':2};
+  const xlabels=['Bₓ / cm','α / °','β / °'];
+  const dataSets=[
+    lastResult.results.map(r=>r.BYM),
+    lastResult.results.map(r=>r.AM),
+    lastResult.results.map(r=>r.BM),
+  ];
+  const idx=idMap[canvasId];
+  const Z_mm=lastResult.Z_arr.map(z=>z*1000);
+  const colors=lastResult.results.map(r=>r.color);
+  const lightCanvas=renderLightChart(src.width,src.height,dataSets[idx],Z_mm,colors,xlabels[idx]);
+  const a=document.createElement('a');
+  a.href=lightCanvas.toDataURL('image/png');
+  a.download='DW_'+name+'.png'; a.click();
+}
+
+// ════════════════════════════════════════════════════════════
+//  Render chart with light/Word-friendly palette
+// ════════════════════════════════════════════════════════════
+function renderLightChart(W_px, H_px, dataseries, Z_mm, colors, xlabel) {
+  const canvas=document.createElement('canvas');
+  canvas.width=W_px; canvas.height=H_px;
+  const ctx=canvas.getContext('2d');
+  const W=W_px, H=H_px;
+  // Light theme
+  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
+  const mob=false;
+  const PAD={top:18,right:32,bottom:46,left:56};
+  const plotW=W-PAD.left-PAD.right;
+  const plotH=H-PAD.top-PAD.bottom;
+  if (plotW<10||plotH<10) return canvas;
+  // data range
+  let xmin=Infinity,xmax=-Infinity;
+  dataseries.forEach(ds=>ds.forEach(v=>{xmin=Math.min(xmin,v);xmax=Math.max(xmax,v);}));
+  const ymin=Math.min(...Z_mm), ymax=Math.max(...Z_mm);
+  const mg=Math.max((xmax-xmin)*0.18,0.15);
+  xmin-=mg; xmax+=mg;
+  const tx=v=>PAD.left+(v-xmin)/(xmax-xmin)*plotW;
+  const ty=v=>PAD.top+(ymax-v)/(ymax-ymin)*plotH;
+  // grid
+  ctx.strokeStyle='#cccccc'; ctx.lineWidth=1;
+  const xstep=niceStep((xmax-xmin)/5);
+  const xs0=Math.ceil(xmin/xstep)*xstep;
+  for (let x=xs0;x<=xmax+1e-9;x+=xstep) {
+    ctx.beginPath();ctx.moveTo(tx(x),PAD.top);ctx.lineTo(tx(x),PAD.top+plotH);ctx.stroke();
+  }
+  const yRange=ymax-ymin;
+  const yStep=yRange<=60?10:20;
+  const yG0=Math.ceil(ymin/yStep)*yStep;
+  for (let y=yG0;y<=ymax+1e-9;y+=yStep) {
+    if (y<ymin-1e-6||y>ymax+1e-6) continue;
+    ctx.beginPath();ctx.moveTo(PAD.left,ty(y));ctx.lineTo(PAD.left+plotW,ty(y));ctx.stroke();
+  }
+  // zero lines
+  ctx.strokeStyle='#aaaaaa'; ctx.lineWidth=1; ctx.setLineDash([5,5]);
+  if (0>=xmin&&0<=xmax){ctx.beginPath();ctx.moveTo(tx(0),PAD.top);ctx.lineTo(tx(0),PAD.top+plotH);ctx.stroke();}
+  if (0>=ymin&&0<=ymax){ctx.beginPath();ctx.moveTo(PAD.left,ty(0));ctx.lineTo(PAD.left+plotW,ty(0));ctx.stroke();}
+  ctx.setLineDash([]);
+  // border
+  ctx.strokeStyle='#888888'; ctx.lineWidth=1.5;
+  ctx.strokeRect(PAD.left,PAD.top,plotW,plotH);
+  // curves
+  dataseries.forEach((ds,ci)=>{
+    ctx.beginPath(); ctx.strokeStyle=colors[ci]; ctx.lineWidth=2.5;
+    ds.forEach((v,i)=>{ const px=tx(v),py=ty(Z_mm[i]); i===0?ctx.moveTo(px,py):ctx.lineTo(px,py); });
+    ctx.stroke();
+    ctx.fillStyle=colors[ci]; ctx.font='bold 12px Courier New'; ctx.textAlign='center';
+    ctx.fillText(String(ci+1),tx(ds[ds.length-1]),PAD.top-4);
+    ctx.fillText(String(ci+1),tx(ds[0]),PAD.top+plotH+14);
+  });
+  // X ticks
+  ctx.fillStyle='#333333'; ctx.font='12px Courier New'; ctx.textAlign='center';
+  for (let x=xs0;x<=xmax+1e-9;x+=xstep) {
+    const px=tx(x);
+    ctx.beginPath();ctx.moveTo(px,PAD.top+plotH);ctx.lineTo(px,PAD.top+plotH+5);
+    ctx.strokeStyle='#888888';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillText(x.toFixed(decimalPlaces(xstep)),px,PAD.top+plotH+17);
+  }
+  ctx.font='13px Courier New'; ctx.fillStyle='#111111';
+  ctx.fillText(xlabel,PAD.left+plotW/2,H-4);
+  // Y ticks
+  ctx.textAlign='right'; ctx.fillStyle='#333333'; ctx.font='12px Courier New';
+  for (let y=yG0;y<=ymax+1e-9;y+=yStep) {
+    if (y<ymin-1e-6||y>ymax+1e-6) continue;
+    const py=ty(y);
+    ctx.beginPath();ctx.moveTo(PAD.left,py);ctx.lineTo(PAD.left-5,py);
+    ctx.strokeStyle='#888888';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillText(String(Math.round(y)),PAD.left-7,py+4);
+  }
+  ctx.save();
+  ctx.translate(12,PAD.top+plotH/2);
+  ctx.rotate(-Math.PI/2); ctx.textAlign='center';
+  ctx.fillStyle='#333333'; ctx.font='13px Courier New';
+  ctx.fillText('Z / mm',0,0);
+  ctx.restore();
+  return canvas;
 }
 
 // ════════════════════════════════════════════════════════════
 //  Reset Defaults
 // ════════════════════════════════════════════════════════════
 function resetDefaults() {
-  const defaults={CL_Y:'-115',CL_Z:'90',AL_Y:'-715',AL_Z:'165',
-    beta0:'9',Lku:'210',CU_Y:'',CU_Z:'',WC_DY:'-80',WC_DZ:'85',Z_min:'-100',Z_max:'100',Z_pts:'201'};
+  const defaults={
+    CL_X:'0', CL_Y:'-115', CL_Z:'90',
+    AL_X:'0', AL_Y:'-715', AL_Z:'165',
+    beta0:'9', Lku:'210',
+    CU_X:'0', CU_Y:'',     CU_Z:'',
+    WC_DX:'0', WC_DY:'-80', WC_DZ:'85',
+    Z_min:'-100', Z_max:'100', Z_pts:'201'
+  };
   Object.entries(defaults).forEach(([id,val])=>{document.getElementById(id).value=val;});
   DEFAULT_RATIOS.forEach((r,i)=>{document.getElementById('rc'+i).checked=true;document.getElementById('rv'+i).value=r;});
+  // Reset override inputs to auto mode
+  ['ov_l1','ov_l2b','ov_CU_Y','ov_CU_Z','ov_By0','ov_beta0'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.dataset.auto='1';el.classList.remove('user-edited');}
+  });
   updateDerived();
   document.getElementById('status').className='status-bar';
   document.getElementById('status').textContent='已恢复默认参数。';
@@ -853,7 +1162,6 @@ e.preventDefault();
 return false;
 }
 });
-
 </script>
 <script>
   document.addEventListener('contextmenu', e => e.preventDefault());
@@ -867,6 +1175,5 @@ return false;
     }
   });
 </script>
-
 </body>
 </html>
